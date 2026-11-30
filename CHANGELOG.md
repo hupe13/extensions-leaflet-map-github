@@ -1,4 +1,12 @@
-### 6.3 / 26112x
+### 6.3.1 / 261201
+
+* new version leaflet plugin leaflet-gesture
+* new version leaflet plugin togeojson
+* new version leaflet plugin leaflet-rotate
+* new version leaflet plugin leaflet-providers
+* fixed bug in filemgr "Copy to Clipboard"
+
+### 6.3 / 261125
 
 * fixed XSS leaflet-extramarker
 * fixed XSS overviewmap

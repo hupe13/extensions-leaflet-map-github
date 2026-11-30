@@ -236,7 +236,7 @@ function leafext_enqueue_zoomhome() {
 }
 
 // gesture handling
-define( 'LEAFEXT_GESTURE_VERSION', '1.4.4' );
+define( 'LEAFEXT_GESTURE_VERSION', '1.6.3' );
 define(
 	'LEAFEXT_GESTURE_LOCALE_DIR',
 	LEAFEXT_PLUGIN_DIR .

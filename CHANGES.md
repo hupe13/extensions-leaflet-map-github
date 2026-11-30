@@ -1,10 +1,12 @@
 # Differences to the Plugins WordPress version
 
-6.3:
+6.3.1:
 
-* fixed XSS leaflet-extramarker
-* fixed XSS overviewmap
-* fixed bugs in multielevation
+* new version leaflet plugin leaflet-gesture
+* new version leaflet plugin togeojson
+* new version leaflet plugin leaflet-rotate
+* new version leaflet plugin leaflet-providers
+* fixed bug in filemgr "Copy to Clipboard"
 
 Please note the [install instructions](https://leafext.de/en/doku/about/versions/).
 

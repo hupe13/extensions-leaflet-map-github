@@ -276,7 +276,25 @@ function leafext_files_table( $track_files ) {
 		$track_table[] = $entry;
 	}
 
-	$text = leafext_html_table( $track_table );
+	// $text = leafext_html_table( $track_table );
+	$data      = $track_table;
+	$rows      = array();
+	$cellstyle = ( is_singular() || is_archive() ) ? "style='border:1px solid #195b7a;'" : '';
+	foreach ( $data as $row ) {
+		$cells = array();
+		foreach ( $row as $cell ) {
+			// Sonst funktioniert Copy to Clipboard nicht
+			if ( strpos( $cell, 'Copy to clipboard' ) === false ) {
+				$cell = wp_kses_post( $cell );
+			}
+			$cells[] = '<td ' . $cellstyle . ">{$cell}</td>";
+		}
+		$rows[] = '<tr>' . implode( '', $cells ) . '</tr>' . "\n";
+	}
+	$head = '<div style="width:' . ( ( is_singular() || is_archive() ) ? '100' : '80' ) . '%;">';
+	$head = $head . '<figure class="wp-block-table aligncenter is-style-stripes"><table border=1>';
+	$text = $head . implode( '', $rows ) . '</table></figure></div>';
+
 	$text = $text . '<small>&nbsp;&nbsp;<sup>1</sup> - ' . __( 'It is not checked whether the file contains a track with elevation data.', 'extensions-leaflet-map' ) . '</small>';
 	$text = $text . '<br><small>&nbsp;&nbsp;<sup>2</sup> - ' . __( 'It works with gpx and kml files.', 'extensions-leaflet-map' ) . ' ';
 	/* translators: %s is a shortcode. */
