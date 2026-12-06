@@ -53,9 +53,51 @@ function leafext_zoomhome_params() {
 	return $params;
 }
 
+// Interpretiere !parameter und parameter als false und true and validate
+function leafext_clear_params_zoomhome( $atts ) {
+	if ( is_array( $atts ) ) {
+		foreach ( $atts as $attr => $value ) {
+			if ( is_int( $attr ) ) {
+				if ( strpos( $atts[ $attr ], '!' ) === false ) {
+					$atts[ $atts[ $attr ] ] = true;
+				} else {
+					$atts[ substr( $atts[ $attr ], 1 ) ] = false;
+				}
+				unset( $atts[ $attr ] );
+			} else {
+				switch ( $attr ) {
+					case 'zoomintitle':
+					case 'zoomouttitle':
+					case 'zoomhometitle':
+						$atts[ $attr ] = sanitize_text_field( esc_html( $value ) );
+						break;
+					case 'fit':
+						$atts[ $attr ] = (bool) ( $value ) ? true : false;
+						break;
+					case 'position':
+						if ( ! leafext_check_position_control( $value ) ) { // value correct?
+							unset( $atts[ $attr ] );
+						}
+						break;
+					case 'zoomhomeicon':
+						if ( preg_match( '%^[a-z\-]+$%', $value ) ) {
+							$atts[ $attr ] = $value;
+						} else {
+							unset( $atts[ $attr ] );
+						}
+						break;
+					default:
+						unset( $atts[ $attr ] );
+				}
+			}
+		}
+	}
+	return( $atts );
+}
+
 function leafext_zoomhome_options( $atts ) {
 	$settings = leafext_zoomhome_settings();
-	$atts1    = leafext_case( array_keys( $settings ), leafext_clear_params( $atts ) );
+	$atts1    = leafext_case( array_keys( $settings ), leafext_clear_params_zoomhome( $atts ) );
 	$params   = shortcode_atts( $settings, $atts1 );
 	return $params;
 }

@@ -120,7 +120,7 @@ function leafext_leaflet_options( $atts = false ) {
 			' ',
 			array_map(
 				function ( $a, $b ) {
-					return "$a=\"$b\""; },
+					return "$a=$b"; },
 				array_keys( $options ),
 				array_values( $options )
 			)
@@ -141,11 +141,18 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 	$lat = null;
 	$lng = null;
 	if ( ! array_key_exists( 'latlngs', $atts ) || $atts['latlngs'] === '' || $atts['latlngs'] === 'codex' ) {
-		$lat = get_post_meta( get_the_ID(), 'geo_latitude', true );
-		$lng = get_post_meta( get_the_ID(), 'geo_longitude', true );
-		if ( $lat === '' || $lng === '' ) {
+		$lat = filter_var( get_post_meta( get_the_ID(), 'geo_latitude', true ), FILTER_VALIDATE_FLOAT );
+		$lng = filter_var( get_post_meta( get_the_ID(), 'geo_longitude', true ), FILTER_VALIDATE_FLOAT );
+		if ( $lat === false || $lng === false ) {
 			echo '<script>console.log("' . esc_js( '[*' . $shortcode . ' ERROR custom fields geo_latitude=??? geo_longitude=???]' ) . '");</script>';
 			return '';
+		}
+	} elseif ( array_key_exists( 'latlngs', $atts ) && preg_match( '/^[a-z_]+,[a-z_]+$/', $atts['latlngs'] ) === 1 ) {
+		$latlngs = explode( ',', $atts['latlngs'] );
+		$lat     = filter_var( get_post_meta( get_the_ID(), $latlngs[0], true ), FILTER_VALIDATE_FLOAT );
+		$lng     = filter_var( get_post_meta( get_the_ID(), $latlngs[1], true ), FILTER_VALIDATE_FLOAT );
+		if ( $lat === false || $lng === false ) {
+			$leaflet_latlng = '*';
 		}
 	} elseif ( array_key_exists( 'latlngs', $atts ) ) {
 		$leaflet_latlng = get_post_meta( get_the_ID(), $atts['latlngs'], true );
@@ -163,14 +170,20 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 				$latlng_atts = shortcode_parse_atts( $leaflet_latlng );
 				// var_dump($latlng_atts);
 				if ( isset( $latlng_atts['lat'] ) && isset( $latlng_atts['lng'] ) ) {
-					$lat = trim( $latlng_atts['lat'], ', ' );
-					$lng = trim( $latlng_atts['lng'], ', ' );
+					$lat = filter_var( trim( $latlng_atts['lat'], ', ' ), FILTER_VALIDATE_FLOAT );
+					$lng = filter_var( trim( $latlng_atts['lng'], ', ' ), FILTER_VALIDATE_FLOAT );
+					if ( $lat === false || $lng === false ) {
+						$leaflet_latlng = '*';
+					}
 				} else {
 					$leaflet_latlng = '*';
 				}
 			} else {
-				$lat = trim( $latlng[0], ', ' );
-				$lng = trim( $latlng[1], ', ' );
+				$lat = filter_var( trim( $latlng[0], ', ' ), FILTER_VALIDATE_FLOAT );
+				$lng = filter_var( trim( $latlng[1], ', ' ), FILTER_VALIDATE_FLOAT );
+				if ( $lat === false || $lng === false ) {
+					$leaflet_latlng = '*';
+				}
 			}
 		} else {
 			$leaflet_latlng = '*';
@@ -192,6 +205,9 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 		if ( $popup === '' ) {
 			$popup = $atts['popup'];
 		}
+		if ( preg_match( '/[\[\]]/', $popup ) !== 0 ) {
+			$popup = '';
+		}
 	}
 	// var_dump( $popup );
 
@@ -201,6 +217,8 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 	$markeroptions = '';
 	$params        = array();
 	if ( array_key_exists( 'marker', $atts ) ) {
+		// default icons custom field name
+		// or a shortcode for leaflet-marker or leaflet-extramarker
 		$marker = get_post_meta( get_the_ID(), $atts['marker'], true );
 		if ( $marker !== '' ) {
 			// icon from named custom field
@@ -218,7 +236,7 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 					' ',
 					array_map(
 						function ( $a, $b ) {
-							return "$a=\"$b\""; },
+							return "$a=$b"; },
 						array_keys( $params ),
 						array_values( $params )
 					)
@@ -229,7 +247,7 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 			$markerend   = $atts['marker'];
 			$iconoptions = leafext_extramarker_options();
 			foreach ( $atts as $key => $value ) {
-				//var_dump($key,$value);
+				// var_dump($key,$value);
 				if ( in_array( strtolower( $key ), array_map( 'strtolower', $iconoptions ), true ) ) {
 					$params[ strtolower( $key ) ] = $value;
 				}
@@ -239,7 +257,7 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 					' ',
 					array_map(
 						function ( $a, $b ) {
-							return "$a=\"$b\""; },
+							return "$a=$b"; },
 						array_keys( $params ),
 						array_values( $params )
 					)
@@ -258,11 +276,15 @@ function leafext_featuredmap_function( $atts, $content, $shortcode ) {
 			$marker    = $markeroptions;
 		}
 	}
-
-	// map
-	$text  = do_shortcode( '[leaflet-map lat=' . $lat . ' lng=' . $lng . ' ' . leafext_leaflet_options( $atts ) . ']' );
-	$text .= do_shortcode( '[' . $marker . ' lat=' . $lat . ' lng=' . $lng . ']' . $popup . '[/' . $markerend . ']' );
-	$text .= do_shortcode( '[gestures]' );
+	// var_dump( $marker );
+	if ( preg_match( '/[\[\]"<>()]/', $marker ) !== 1 &&
+		( preg_match( '%^(leaflet-marker|leaflet-extramarker)\s*\w*=[^\s]*(\s*\w*=[^\s]*)*$%', $marker ) ||
+		$marker === 'leaflet-marker' || $marker === 'leaflet-extramarker' ) ) {
+		// map
+		$text  = do_shortcode( '[leaflet-map lat=' . $lat . ' lng=' . $lng . ' ' . leafext_leaflet_options( $atts ) . ']' );
+		$text .= do_shortcode( '[' . $marker . ' lat=' . $lat . ' lng=' . $lng . ']' . wp_kses_post( $popup ) . '[/' . $markerend . ']' );
+		$text .= do_shortcode( '[gestures]' );
+	}
 	return $text;
 }
 add_shortcode( 'featured-map', 'leafext_featuredmap_function' );

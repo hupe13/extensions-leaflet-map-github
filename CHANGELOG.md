@@ -1,3 +1,10 @@
+### 6.3.2 / 26120x
+
+* fixed XSS featured-map
+* fixed XSS overviewmap
+* fixed XSS zoomhomemap
+* new for overviewmap: you can specify latitude and longitude in two custom fields also, see documentation
+
 ### 6.3.1 / 261201
 
 * new version leaflet plugin leaflet-gesture

@@ -102,10 +102,9 @@ function leafext_backend() {
 function leafext_should_interpret_shortcode( $shortcode, $atts ) {
 	global $leafext_button;
 	// var_dump($leafext_button);
-	$server     = map_deep( wp_unslash( $_SERVER ), 'sanitize_text_field' );
-	$scriptname = $server['SCRIPT_NAME'];
+	$uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ?? '' ) );
 	if ( is_singular() || is_archive() || is_home() || is_front_page() || leafext_backend() ) {
-		if ( strpos( $scriptname, '/wp-admin/post.php' ) === false ) {
+		if ( strpos( $uri, '/wp-admin/post.php' ) === false ) {
 			// return 'should interpret '.$shortcode;
 			return '';
 		} elseif ( ! isset( $leafext_button ) ) {

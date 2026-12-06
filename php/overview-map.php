@@ -25,6 +25,16 @@ function leafext_overviewmap_settings() {
 				'<code>geo_latitude</code>',
 				'<code>geo_longitude</code>'
 			) .
+			'<li>' . wp_sprintf(
+				/* translators: %s are "geo_latitude" and "geo_longitude". */
+				__( 'or a string in the form %1$s.', 'extensions-leaflet-map' ),
+				'<code>latfieldname,lngfieldname</code>'
+			) . ' ' . wp_sprintf(
+				/* translators: %s are "latitude" and "longitude". */
+				__( 'Then the page/post must have two custom fields: one for latitude with name %1$s and one for longitude with name %2$s.', 'extensions-leaflet-map' ),
+				'<code>latfieldname</code>',
+				'<code>lngfieldname</code>'
+			) .
 			'</li>' .
 			'</ul>',
 			'default' => 'overview-latlng',
@@ -211,26 +221,32 @@ function leafext_overview_wpdb_query( $latlngs, $category = '' ) {
 		unset( $post_types['attachment'] );
 
 		if ( $latlngs === 'codex' ) {
-			$query = new WP_Query(
+			$latlngs = 'geo_latitude,geo_longitude';
+		}
+		if ( preg_match( '/^[a-z_]+,[a-z_]+$/', $latlngs ) === 1 ) {
+			$latlngnames = explode( ',', $latlngs );
+			$latname     = $latlngnames[0];
+			$lngname     = $latlngnames[1];
+			$query       = new WP_Query(
 				array(
 					// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
 					'meta_query'     => array(
 						'relation' => 'AND',
 						array(
-							'key'     => 'geo_latitude',
+							'key'     => $latname,
 							'compare' => 'EXISTS',
 						),
 						array(
-							'key'     => 'geo_latitude',
+							'key'     => $latname,
 							'compare' => '!=',
 							'value'   => '',
 						),
 						array(
-							'key'     => 'geo_longitude',
+							'key'     => $lngname,
 							'compare' => 'EXISTS',
 						),
 						array(
-							'key'     => 'geo_longitude',
+							'key'     => $lngname,
 							'compare' => '!=',
 							'value'   => '',
 						),
@@ -384,12 +400,26 @@ function leafext_get_overview_data( $post, $overview_options ) {
 	}
 	//
 	// the marker latlng
+	// var_dump($overview_options['latlngs']);
 	$overview_data['latlng'] = ''; // wegen der Reihenfolge in der Tabelle
 	if ( $overview_options['latlngs'] === 'codex' ) {
-		$lat = get_post_meta( $post->ID, 'geo_latitude', true );
-		$lng = get_post_meta( $post->ID, 'geo_longitude', true );
+		$lat = filter_var( get_post_meta( $post->ID, 'geo_latitude', true ), FILTER_VALIDATE_FLOAT );
+		$lng = filter_var( get_post_meta( $post->ID, 'geo_longitude', true ), FILTER_VALIDATE_FLOAT );
 		// var_dump($lat,$lng);
-		$leaflet_latlng = 'lat=' . $lat . ' lng=' . $lng;
+		if ( $lat === false || $lng === false ) {
+			$leaflet_latlng = '*';
+		} else {
+			$leaflet_latlng = 'lat=' . $lat . ' lng=' . $lng;
+		}
+	} elseif ( preg_match( '/^[a-z_]+,[a-z_]+$/', $overview_options['latlngs'] ) === 1 ) {
+		$latlngs = explode( ',', $overview_options['latlngs'] );
+		$lat     = filter_var( get_post_meta( $post->ID, $latlngs[0], true ), FILTER_VALIDATE_FLOAT );
+		$lng     = filter_var( get_post_meta( $post->ID, $latlngs[1], true ), FILTER_VALIDATE_FLOAT );
+		if ( $lat === false || $lng === false ) {
+			$leaflet_latlng = '*';
+		} else {
+			$leaflet_latlng = 'lat=' . $lat . ' lng=' . $lng;
+		}
 	} else {
 		$leaflet_latlng = get_post_meta( $post->ID, $overview_options['latlngs'], true );
 	}
@@ -407,20 +437,25 @@ function leafext_get_overview_data( $post, $overview_options ) {
 			$latlng_atts = shortcode_parse_atts( $leaflet_latlng );
 			// var_dump($latlng_atts);
 			if ( isset( $latlng_atts['lat'] ) && isset( $latlng_atts['lng'] ) ) {
-				$leaflet_latlng =
-				'lat=' . filter_var( str_replace( ',', '.', trim( $latlng_atts['lat'], ', ' ) ), FILTER_VALIDATE_FLOAT ) .
-				' lng=' . filter_var( str_replace( ',', '.', trim( $latlng_atts['lng'], ', ' ) ), FILTER_VALIDATE_FLOAT );
+				$lat = filter_var( str_replace( ',', '.', trim( $latlng_atts['lat'], ', ' ) ), FILTER_VALIDATE_FLOAT );
+				$lng = filter_var( str_replace( ',', '.', trim( $latlng_atts['lng'], ', ' ) ), FILTER_VALIDATE_FLOAT );
+				if ( $lat === false || $lng === false ) {
+					$leaflet_latlng = '*';
+				} else {
+					$leaflet_latlng = 'lat=' . $lat . ' lng=' . $lng;
+				}
 			} else {
 				$leaflet_latlng = '*';
 			}
 		} else {
 			// var_dump( $latlng );
-			$leaflet_latlng =
-			'lat=' . filter_var( str_replace( ',', '.', trim( $latlng[0], ', ' ) ), FILTER_VALIDATE_FLOAT ) .
-			' lng=' . filter_var( str_replace( ',', '.', trim( $latlng[1], ', ' ) ), FILTER_VALIDATE_FLOAT );
-		}
-		if ( $leaflet_latlng === 'lat= lng=' ) {
-			$leaflet_latlng = '*';
+			$lat = filter_var( str_replace( ',', '.', trim( $latlng[0], ', ' ) ), FILTER_VALIDATE_FLOAT );
+			$lng = filter_var( str_replace( ',', '.', trim( $latlng[1], ', ' ) ), FILTER_VALIDATE_FLOAT );
+			if ( $lat === false || $lng === false ) {
+				$leaflet_latlng = '*';
+			} else {
+				$leaflet_latlng = 'lat=' . $lat . ' lng=' . $lng;
+			}
 		}
 	} else {
 		$leaflet_latlng = '*';
@@ -436,7 +471,28 @@ function leafext_get_overview_data( $post, $overview_options ) {
 	}
 	//
 	// the marker icon
-	$overview_data['icon']           = trim( get_post_meta( $post->ID, $overview_options['icons'], true ) );
+	$overview_data['icon'] = trim( get_post_meta( $post->ID, $overview_options['icons'], true ) );
+	$orig_icon             = $overview_data['icon'];
+	if ( $overview_data['icon'] !== '' ) {
+		// may be filename.ext or "leaflet-marker" with some options or "leaflet-extramarker" with some options
+		// disabled chars: [, ], " and </>
+		// a valid (syntax) filename
+		// shortcode option=value ...
+		if ( preg_match( '/[\[\]<>]/', $overview_data['icon'] ) === 1 || stripcslashes( $overview_data['icon'] ) !== $overview_data['icon'] ) {
+			$overview_data['icon'] = '';
+		}
+		if ( str_starts_with( $overview_data['icon'], 'leaflet-marker' ) ||
+			str_starts_with( $overview_data['icon'], 'leaflet-extramarker' ) ) {
+			if ( preg_match( '%^(leaflet-marker|leaflet-extramarker)(\s\w+="[^"]+"|\s\w+=[^\s]+)*$%', $overview_data['icon'] ) !== 1 ) {
+				$overview_data['icon'] = '';
+			}
+		} elseif ( preg_match( '%^[\w\-\.]+(\s\w+="[^"]+"|\s\w+=[^\s]+)*$%', $overview_data['icon'] ) !== 1 ) {
+			$overview_data['icon'] = '';
+		}
+		if ( $overview_data['icon'] === '' ) {
+			echo '<script>console.log("' . esc_js( __( 'Error detecting icon', 'extensions-leaflet-map' ) ) . ': ' . esc_js( $orig_icon ) . '");</script>';
+		}
+	}
 	$overview_data['multiple_icons'] = leafext_check_duplicates_meta( $post->ID, $overview_options['icons'] );
 	//
 	// popup
@@ -467,9 +523,9 @@ function leafext_ovm_setup_icon( $overview_data, $atts ) {
 			$iconoptions        = leafext_extramarker_options();
 		} elseif ( strpos( $overview_data['icon'], 'leaflet-marker' ) === 0 ) {
 			$noop = true; // phpcs
-		} elseif ( strpos( $overview_data['icon'], '=' ) === false ) {
-			$overview_data['icon'] = sanitize_file_name( $overview_data['icon'] );
-			$pathinfo              = pathinfo( $overview_data['icon'] );
+		} elseif ( strpos( explode( ' ', $overview_data['icon'], 2 )[0], '=' ) === false ) {
+			$iconfilename = sanitize_file_name( explode( ' ', $overview_data['icon'], 2 )[0] );
+			$pathinfo     = pathinfo( $iconfilename );
 			if ( ! ( array_key_exists( 'filename', $pathinfo ) && array_key_exists( 'extension', $pathinfo ) ) ) {
 				echo '<script>console.log("' . esc_js( __( 'Error - no valid filename:', 'extensions-leaflet-map' ) ) . '");</script>';
 				// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_var_export
@@ -590,6 +646,9 @@ function leafext_overview_popup( $overview_data ) {
 		$overview_data['categories'] .
 		'</div>';
 	}
+	if ( preg_match( '/[\[\]]/', $popupcontent ) !== 0 ) {
+		$popupcontent = '';
+	}
 	return $popupcontent;
 }
 
@@ -616,7 +675,7 @@ function leafext_ovm_setup_leafletmarker( $overview_data, $atts ) {
 		$leaflet_marker_cmd = '**' . $leaflet_marker_cmd;
 	}
 	$leaflet_marker_code = '[' . $leaflet_marker_cmd . ' ' . $overview_data['latlng'] . ' ' . $markeroptions . ']' .
-	leafext_overview_popup( $overview_data ) .
+	wp_kses_post( leafext_overview_popup( $overview_data ) ) .
 	'[/' . $leaflet_marker_cmd . ']';
 	if ( $overview_data['latlng'] === '*' ) {
 		echo '<script>console.log("' . esc_js( __( 'Error - please check overviewmap data: Some data are wrong.', 'extensions-leaflet-map' ) ) . '");</script>';
@@ -653,14 +712,14 @@ function leafext_overviewmap_function( $atts, $content, $shortcode ) {
 			$defaults[ $param['param'] ] = $param['default'];
 		}
 		$overview_options = shortcode_atts( $defaults, leafext_clear_params( $atts ) );
-		// var_dump($overview_options);
+		// var_dump( $overview_options );
 
 		if ( $overview_options['category'] !== '' && strpos( $overview_options['category'], ',' ) !== false ) {
 			$overview_options['category'] = explode( ',', esc_sql( $overview_options['category'] ) );
 		}
 		$pageposts = leafext_overview_wpdb_query( esc_sql( $overview_options['latlngs'] ), $overview_options['category'] );
 
-		// var_dump($pageposts);
+		// var_dump( $pageposts );
 		$text = '';
 		if ( $pageposts ) {
 			$debugtable = array();
