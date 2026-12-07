@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-22 15:47+0000\n"
+"POT-Creation-Date: 2026-12-06 19:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: extensions-leaflet-map\n"
@@ -88,13 +88,13 @@ msgid "%1$s, %2$s and %3$s describe the %4$sstart point%5$s and are optional."
 msgstr ""
 
 #. %s is a href.
-#: admin/filemgr/managefiles-functions.php:290
+#: admin/filemgr/managefiles-functions.php:308
 #, php-format
 msgid "%1$sAttachment pages%2$s are disabled."
 msgstr ""
 
 #. %s is a href.
-#: admin/filemgr/managefiles-functions.php:287
+#: admin/filemgr/managefiles-functions.php:305
 #, php-format
 msgid "%1$sAttachment pages%2$s are enabled."
 msgstr ""
@@ -129,7 +129,8 @@ msgstr ""
 msgid "(default) prepare the tracks for %s"
 msgstr ""
 
-#: php/overview-map.php:40 php/overview-map.php:42
+#: php/overview-map.php:50 php/overview-map.php:52 bak/overview-map.php:50
+#: bak/overview-map.php:52
 msgid "(like shortcode without brackets)"
 msgstr ""
 
@@ -183,12 +184,12 @@ msgstr ""
 msgid "a comma separated list of any your defined %1$stile servers%2$s"
 msgstr ""
 
-#: php/overview-map.php:98
+#: php/overview-map.php:108 bak/overview-map.php:108
 msgid "a comma separated list of category names, slugs or IDs"
 msgstr ""
 
 #. %s is popup.
-#: php/overview-map.php:77
+#: php/overview-map.php:87 bak/overview-map.php:87
 #, php-format
 msgid ""
 "a comma separated pair of width and height in pixels. Only makes sense when "
@@ -507,7 +508,7 @@ msgstr ""
 msgid "className for the tooltip"
 msgstr ""
 
-#: php/functions.php:113
+#: php/functions.php:112
 msgid "Click to interpret shortcodes."
 msgstr ""
 
@@ -515,7 +516,7 @@ msgstr ""
 msgid "Clustering and Grouping of Markers"
 msgstr ""
 
-#: php/markercluster.php:43
+#: php/markercluster.php:43 leaflet2/markercluster2.php:43
 msgid ""
 "Clusters and markers too far from the viewport are removed from the map for "
 "performance."
@@ -668,7 +669,7 @@ msgstr ""
 msgid "Create one or more %s"
 msgstr ""
 
-#: php/overview-map.php:118
+#: php/overview-map.php:128 bak/overview-map.php:128
 msgid ""
 "Creates an overview table of posts / pages instead of markers to see any "
 "mistakes"
@@ -692,11 +693,11 @@ msgstr ""
 msgid "Custom field"
 msgstr ""
 
-#: php/featured-map.php:23
+#: php/featured-map.php:23 bak/featured-map.php:23
 msgid "custom field name for lat and lng"
 msgstr ""
 
-#: php/featured-map.php:37
+#: php/featured-map.php:37 bak/featured-map.php:37
 msgid "custom field name of popup or popup content, default: no popup"
 msgstr ""
 
@@ -730,7 +731,7 @@ msgstr ""
 msgid "default color"
 msgstr ""
 
-#: php/overview-map.php:36
+#: php/overview-map.php:46 bak/overview-map.php:46
 msgid ""
 "Default is taken from the overviewmap shortcode or it is the blue marker "
 "icon."
@@ -748,7 +749,7 @@ msgstr ""
 msgid "Default name"
 msgstr ""
 
-#: php/overview-map.php:51
+#: php/overview-map.php:61 bak/overview-map.php:61
 msgid "default popup content"
 msgstr ""
 
@@ -773,12 +774,12 @@ msgstr ""
 msgid "Default: actual zoom level of the map"
 msgstr ""
 
-#: php/featured-map.php:45
+#: php/featured-map.php:45 bak/featured-map.php:45
 msgid "Default: blue marker icon"
 msgstr ""
 
 #. %s is "leaflet-map"
-#: php/featured-map.php:73
+#: php/featured-map.php:73 bak/featured-map.php:73
 #, php-format
 msgid "Defaults from %1$s settings:"
 msgstr ""
@@ -924,7 +925,7 @@ msgid "does only work with gpx files"
 msgstr ""
 
 #. %s is a shortcode.
-#: admin/filemgr/managefiles-functions.php:283
+#: admin/filemgr/managefiles-functions.php:301
 #, php-format
 msgid "Don't forget to declare %s at last statement."
 msgstr ""
@@ -963,15 +964,16 @@ msgid ""
 "%s and are fixed."
 msgstr ""
 
-#: php/overview-map.php:625 admin/filemgr/managefiles-functions.php:211
+#: php/overview-map.php:692 bak/overview-map.php:672
+#: admin/filemgr/managefiles-functions.php:211
 msgid "Edit"
 msgstr ""
 
-#: php/overview-map.php:19
+#: php/overview-map.php:19 bak/overview-map.php:19
 msgid "either a comma or space separated pair of lat and lng"
 msgstr ""
 
-#: php/overview-map.php:38
+#: php/overview-map.php:48 bak/overview-map.php:48
 msgid "either a icon filename"
 msgstr ""
 
@@ -993,7 +995,7 @@ msgid "enable (default)"
 msgstr ""
 
 #. %s are leaflet-marker, leaflet-extramarker, lat, lng
-#: php/featured-map.php:49
+#: php/featured-map.php:49 bak/featured-map.php:49
 #, php-format
 msgid ""
 "Enter here either the default icons custom field name or a shortcode for "
@@ -1004,15 +1006,19 @@ msgstr ""
 msgid "entries"
 msgstr ""
 
-#: php/overview-map.php:466
+#: php/overview-map.php:530 bak/overview-map.php:510
 msgid "Error - no valid filename:"
 msgstr ""
 
-#: php/overview-map.php:614
+#: php/overview-map.php:681 bak/overview-map.php:661
 msgid "Error - please check overviewmap data: Some data are wrong."
 msgstr ""
 
-#: php/overview-map.php:422
+#: php/overview-map.php:493
+msgid "Error detecting icon"
+msgstr ""
+
+#: php/overview-map.php:465 bak/overview-map.php:466 bak/functions-ovm.php:68
 msgid "Error detecting lanlngs"
 msgstr ""
 
@@ -1150,7 +1156,7 @@ msgid ""
 "For latitude and longitude: %1$s and %2$s or %3$s like in %4$s (required)"
 msgstr ""
 
-#: php/overview-map.php:17
+#: php/overview-map.php:17 bak/overview-map.php:17
 msgid "for markers lat and lng, required"
 msgstr ""
 
@@ -1185,11 +1191,11 @@ msgid ""
 "%3$s and %4$s and brackets (optional)"
 msgstr ""
 
-#: php/overview-map.php:35
+#: php/overview-map.php:45 bak/overview-map.php:45
 msgid "for the marker icon, optional."
 msgstr ""
 
-#: php/overview-map.php:49
+#: php/overview-map.php:59 bak/overview-map.php:59
 msgid "for the popup content, optional."
 msgstr ""
 
@@ -1538,7 +1544,7 @@ msgid ""
 "touch devices."
 msgstr ""
 
-#: php/markercluster.php:55
+#: php/markercluster.php:55 leaflet2/markercluster2.php:55
 msgid ""
 "If set, at this zoom level and below, markers will not be clustered. If 0, "
 "it is disabled."
@@ -1570,7 +1576,7 @@ msgid ""
 msgstr ""
 
 #. %s is "AND".
-#: php/overview-map.php:101
+#: php/overview-map.php:111 bak/overview-map.php:111
 #, php-format
 msgid ""
 "If the list starts with %s, only pages / posts that are contained in all of "
@@ -1984,7 +1990,7 @@ msgstr ""
 msgid "It is enabled on both desktop and touch device by default."
 msgstr ""
 
-#: admin/filemgr/managefiles-functions.php:280
+#: admin/filemgr/managefiles-functions.php:298
 msgid ""
 "It is not checked whether the file contains a track with elevation data."
 msgstr ""
@@ -2004,7 +2010,7 @@ msgid ""
 "kml) and a track (elevation)."
 msgstr ""
 
-#: admin/filemgr/managefiles-functions.php:281
+#: admin/filemgr/managefiles-functions.php:299
 msgid "It works with gpx and kml files."
 msgstr ""
 
@@ -2064,7 +2070,7 @@ msgstr ""
 msgid "Leaflet-providers"
 msgstr ""
 
-#: php/overview-map.php:20
+#: php/overview-map.php:20 bak/overview-map.php:20
 msgid "like in"
 msgstr ""
 
@@ -2247,11 +2253,11 @@ msgstr ""
 msgid "More options see"
 msgstr ""
 
-#: php/multielevation.php:420
+#: php/multielevation.php:423
 msgid "move mouse over a track or select one in control panel ..."
 msgstr ""
 
-#: php/overview-map.php:341
+#: php/overview-map.php:357 bak/overview-map.php:358
 msgid "Multiple custom fields with the same name"
 msgstr ""
 
@@ -2314,7 +2320,7 @@ msgstr ""
 msgid "no files"
 msgstr ""
 
-#: php/overview-map.php:688
+#: php/overview-map.php:755 bak/overview-map.php:735
 msgid "no leaflet-marker custom fields"
 msgstr ""
 
@@ -2388,7 +2394,7 @@ msgstr ""
 msgid "Only meaningful, if waypoints are shown in the map."
 msgstr ""
 
-#: php/overview-map.php:88
+#: php/overview-map.php:98 bak/overview-map.php:98
 msgid "Open page, post or category links in a new tab"
 msgstr ""
 
@@ -2486,7 +2492,7 @@ msgstr ""
 msgid "Options"
 msgstr ""
 
-#: php/featured-map.php:70
+#: php/featured-map.php:70 bak/featured-map.php:70
 msgid "options"
 msgstr ""
 
@@ -2514,9 +2520,16 @@ msgstr ""
 msgid "Options for query string"
 msgstr ""
 
-#: php/overview-map.php:20 php/overview-map.php:39 php/overview-map.php:41
+#: php/overview-map.php:20 php/overview-map.php:49 php/overview-map.php:51
+#: bak/overview-map.php:20 bak/overview-map.php:49 bak/overview-map.php:51
 #: admin/marker/clustergroup.php:95 admin/marker/clustergroup.php:156
 msgid "or"
+msgstr ""
+
+#. %s are "geo_latitude" and "geo_longitude".
+#: php/overview-map.php:30 bak/overview-map.php:30
+#, php-format
+msgid "or a string in the form %1$s."
 msgstr ""
 
 #. %s is a href.
@@ -2545,11 +2558,11 @@ msgstr ""
 msgid "Or set this in the %1$selevation settings%2$s."
 msgstr ""
 
-#: php/overview-map.php:53
+#: php/overview-map.php:63 bak/overview-map.php:63
 msgid "or the name of the popup custom field"
 msgstr ""
 
-#: php/overview-map.php:21
+#: php/overview-map.php:21 bak/overview-map.php:21
 msgid "or the word"
 msgstr ""
 
@@ -2812,7 +2825,7 @@ msgid "Search..."
 msgstr ""
 
 #. %s are "overviewmap" and "codex".
-#: php/featured-map.php:26
+#: php/featured-map.php:26 bak/featured-map.php:26
 #, php-format
 msgid "see %1$s, default: %2$s"
 msgstr ""
@@ -2870,7 +2883,7 @@ msgstr ""
 msgid "Select %1$s to interpret the %2$s parameters as %3$s."
 msgstr ""
 
-#: php/overview-map.php:95
+#: php/overview-map.php:105 bak/overview-map.php:105
 msgid "Select only pages / posts from these categories"
 msgstr ""
 
@@ -2892,7 +2905,7 @@ msgid "Set the size of the shadow"
 msgstr ""
 
 #. %s is "false".
-#: php/overview-map.php:133
+#: php/overview-map.php:143 bak/overview-map.php:143
 #, php-format
 msgid "Set this to %s, if you have trouble to get the right markers."
 msgstr ""
@@ -2934,7 +2947,7 @@ msgstr ""
 msgid "Shortcodes on target map"
 msgstr ""
 
-#: php/overview-map.php:81
+#: php/overview-map.php:91 bak/overview-map.php:91
 msgid "Show a link to category page"
 msgstr ""
 
@@ -2974,7 +2987,7 @@ msgstr ""
 msgid "show or hide popup when position found"
 msgstr ""
 
-#: php/overview-map.php:66
+#: php/overview-map.php:76 bak/overview-map.php:76
 msgid "Show page / post featured image"
 msgstr ""
 
@@ -3015,7 +3028,7 @@ msgstr ""
 msgid "Site Language or Browser Language"
 msgstr ""
 
-#: php/overview-map.php:73
+#: php/overview-map.php:83 bak/overview-map.php:83
 msgid "Size of featured image"
 msgstr ""
 
@@ -3054,7 +3067,7 @@ msgid "specify a short string as parameter, if the popup is too big."
 msgstr ""
 
 #. %s are leaflet-marker, leaflet-extramarker, lat, lng
-#: php/featured-map.php:59
+#: php/featured-map.php:59 bak/featured-map.php:59
 #, php-format
 msgid ""
 "Specify in %1$s shortcode either the icons custom field name or %2$s "
@@ -3063,7 +3076,7 @@ msgid ""
 msgstr ""
 
 #. %s are "leaflet-marker" and "leaflet-extramarker".
-#: php/overview-map.php:111
+#: php/overview-map.php:121 bak/overview-map.php:121
 #, php-format
 msgid ""
 "Specify this, if there are no any marker information in custom fields and "
@@ -3219,6 +3232,7 @@ msgid "The markers should have the same %1$s, only %2$s differs."
 msgstr ""
 
 #: php/markercluster.php:63 php/placementstrategies.php:77
+#: leaflet2/markercluster2.php:63
 msgid ""
 "The maximum radius that a cluster will cover from the central marker (in "
 "pixels). Decreasing will make more, smaller clusters."
@@ -3236,7 +3250,7 @@ msgstr ""
 msgid "The name of a %1$strack%2$s is determined in this order:"
 msgstr ""
 
-#: php/overview-map.php:52
+#: php/overview-map.php:62 bak/overview-map.php:62
 msgid "the name of custom field is"
 msgstr ""
 
@@ -3385,9 +3399,17 @@ msgid "Theme Colors"
 msgstr ""
 
 #. %s are "geo_latitude" and "geo_longitude".
-#: php/overview-map.php:24
+#: php/overview-map.php:24 bak/overview-map.php:24
 #, php-format
 msgid "Then the page/post must have the custom fields %1$s and %2$s."
+msgstr ""
+
+#. %s are "latitude" and "longitude".
+#: php/overview-map.php:34 bak/overview-map.php:34
+#, php-format
+msgid ""
+"Then the page/post must have two custom fields: one for latitude with name "
+"%1$s and one for longitude with name %2$s."
 msgstr ""
 
 #. %s are shortcodes.
@@ -3665,7 +3687,8 @@ msgstr ""
 msgid "Use the %1$sdirectory listing%2$s for simplicity."
 msgstr ""
 
-#: php/overview-map.php:131 php/overview-map.php:198
+#: php/overview-map.php:141 php/overview-map.php:208 bak/overview-map.php:141
+#: bak/overview-map.php:208
 msgid "Use transients"
 msgstr ""
 
@@ -3741,16 +3764,17 @@ msgid ""
 msgstr ""
 
 #: php/markercluster.php:35 php/placementstrategies.php:71
+#: leaflet2/markercluster2.php:35
 msgid ""
 "When you click a cluster at the bottom zoom level we spiderfy it so you can "
 "see all of its markers."
 msgstr ""
 
-#: php/markercluster.php:27
+#: php/markercluster.php:27 leaflet2/markercluster2.php:27
 msgid "When you click a cluster we zoom to its bounds."
 msgstr ""
 
-#: php/markercluster.php:19
+#: php/markercluster.php:19 leaflet2/markercluster2.php:19
 msgid "When you mouse over a cluster it shows the bounds of its markers."
 msgstr ""
 
@@ -3937,7 +3961,7 @@ msgid "You can use any css describing the waypoint."
 msgstr ""
 
 #. %s is a shortcode.
-#: php/featured-map.php:79
+#: php/featured-map.php:79 bak/featured-map.php:79
 #, php-format
 msgid "You can use following options from %s here and in shortcode:"
 msgstr ""
