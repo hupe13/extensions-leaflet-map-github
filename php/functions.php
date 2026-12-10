@@ -227,3 +227,11 @@ function leafext_valid_color( $color ) {
 	}
 	return '';
 }
+
+function leafext_sanitize_html_for_js( $html ) {
+	$search  = array( '&', '<', '>', '"', "'" );
+	$replace = array( '&amp;', '&lt;', '&gt;', '&quot;', '&#39;' );
+	$html    = preg_replace( '/<(?=[^>]*\([^()]*\))[^>]*>/', '*', $html );
+	$html    = sanitize_text_field( str_replace( $search, $replace, $html ) );
+	return $html;
+}

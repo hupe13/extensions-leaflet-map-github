@@ -64,6 +64,8 @@ function leafext_enqueue_elevation() {
 	if ( file_exists( LEAFEXT_PLUGIN_DIR . '/lang/extensions-leaflet-map-' . get_locale() . '-elevation_js.json' ) ) {
 		wp_set_script_translations( 'elevation_js', 'extensions-leaflet-map', LEAFEXT_PLUGIN_DIR . '/lang/' );
 	}
+	leafext_enqueue_js();
+	leafext_enqueue_purify();
 }
 
 function leafext_enqueue_tmcw_togeojson() {
@@ -387,6 +389,7 @@ function leafext_enqueue_leafletsearch() {
 			LEAFEXT_VERSION
 		);
 	}
+	leafext_enqueue_js();
 }
 
 function leafext_enqueue_targetmarker() {
@@ -615,6 +618,16 @@ function leafext_enqueue_admin() {
 	wp_enqueue_script(
 		'prism-js',
 		plugins_url( 'pkg/prism/prism.js', LEAFEXT_PLUGIN_FILE ),
+		array(),
+		LEAFEXT_VERSION,
+		true
+	);
+}
+
+function leafext_enqueue_purify() {
+	wp_enqueue_script(
+		'purify-js',
+		plugins_url( 'pkg/purify/purify.min.js', LEAFEXT_PLUGIN_FILE ),
 		array(),
 		LEAFEXT_VERSION,
 		true

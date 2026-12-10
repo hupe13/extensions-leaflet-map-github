@@ -118,6 +118,7 @@ function leafext_parentgroup_function( $atts, $content, $shortcode ) {
 		// var_dump( $atts ); //wp_die();
 		leafext_enqueue_controltree();
 		leafext_enqueue_awesome();
+		leafext_enqueue_purify();
 		$options = shortcode_atts(
 			leafext_parentgroup_settings(),
 			leafext_clear_params( $atts )
@@ -129,7 +130,7 @@ function leafext_parentgroup_function( $atts, $content, $shortcode ) {
 		$closedsymbol = $options['closedsymbol'];
 		$openedsymbol = $options['openedsymbol'];
 
-		if ( $options['padding'] !== '10px' ) {
+		if ( $options['padding'] !== '10px' && preg_match( '/^\d+(px|em|rem|%)$/', $options['padding'] ) === 1 ) {
 			$text = '<style> .leaflet-layerstree-children:not(.leaflet-layerstree-children-nopad) {padding-left:' . $options['padding'] . ';}</style>';
 		} else {
 			$text = '';

@@ -216,15 +216,16 @@ function leafext_elevation_track( $atts, $content, $shortcode ) {
 			libxml_use_internal_errors( true );
 			$gpx = simplexml_load_file( $atts['file'] );
 			if ( $gpx === false ) {
-				$text = '[*elevation-track ';
+				$text = '[* xml error elevation-track ';
 				foreach ( $atts as $key => $item ) {
 					$text .= esc_html( "$key=$item " );
 				}
-				$text   = $text . ']';
-				$errors = libxml_get_errors();
-				foreach ( $errors as $error ) {
-					$text .= leafext_display_xml_error( $error, $gpx );
-				}
+				$text = $text . ']';
+				// $errors = libxml_get_errors();
+				// var_dump( $errors );
+				// foreach ( $errors as $error ) {
+					// $text .= leafext_display_xml_error( $error, $gpx );
+				// }
 				libxml_clear_errors();
 				return $text;
 			}
@@ -263,13 +264,12 @@ function leafext_elevation_track( $atts, $content, $shortcode ) {
 		}
 
 		// filenames as tracknames?
-
 		if ( $params['name'] === '' ) {
 			if ( $path_parts['extension'] === 'gpx' ) {
-				$params['name'] = (string) $gpx->trk->name;
+				$params['name'] = leafext_sanitize_html_for_js( (string) $gpx->trk->name );
 			} elseif ( $path_parts['extension'] === 'kml' ) {
 				// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- is gpx
-				$params['name'] = (string) $gpx->Document->name;
+				$params['name'] = leafext_sanitize_html_for_js( (string) $gpx->Document->name );
 			}
 		}
 		// Fallback
@@ -280,7 +280,7 @@ function leafext_elevation_track( $atts, $content, $shortcode ) {
 
 		$point = array(
 			'latlng' => $latlng,
-			'name'   => $params['name'],
+			'name'   => leafext_sanitize_html_for_js( $params['name'] ),
 		);
 
 		$leafext_all_points[] = $point;
@@ -480,6 +480,7 @@ function leafext_multielevation_script( $leafext_all_files, $leafext_all_points,
 					if(geojson) {
 						geojson.name = geojson.name || (geojson[0] && geojson[0].properties.name) || track.split('/').pop().split('#')[0].split('?')[0];
 						geojson.name = this.options.filename ? track.split('/').pop().split('.').slice(0, -1).join('.') : geojson.name;
+						geojson.name = leafext_sanitize_js_output(geojson.name);
 						this._loadRoute(geojson);
 					}
 				});

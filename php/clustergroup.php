@@ -30,6 +30,7 @@ function leafext_clustergroup_function( $atts, $content, $shortcode ) {
 		leafext_enqueue_leafext( 'featuregroup' );
 		leafext_enqueue_markercluster();
 		leafext_enqueue_clustergroup();
+		leafext_enqueue_purify();
 		$featuregroups = shortcode_atts(
 			array(
 				'feat'    => false,
@@ -49,7 +50,7 @@ function leafext_clustergroup_function( $atts, $content, $shortcode ) {
 		$grouptext    = array();
 		$cl_groups    = array();
 		foreach ( $groups_array as $group ) {
-			$grouptext[] = esc_html( $group );
+			$grouptext[] = leafext_sanitize_html_for_js( $group );
 			$cl_groups[] = trim( wp_strip_all_tags( $group ) );
 		}
 

@@ -68,7 +68,8 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 		leafext_enqueue_leafext( 'featuregroup' );
 		leafext_enqueue_markercluster();
 		leafext_enqueue_clustergroup();
-		$options = shortcode_atts(
+		leafext_enqueue_purify();
+		$options     = shortcode_atts(
 			array(
 				'property' => '',
 				'option'   => '',
@@ -77,8 +78,18 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 				'substr'   => $shortcode === 'leaflet-featuregroup' ? false : true,
 				'visible'  => false,
 			),
-			leafext_clear_params( $atts )
+			leafext_clear_params_true_false( $atts )
 		);
+		$ctl_options = shortcode_atts(
+			array(
+				'position'  => 'topright',
+				'collapsed' => false,
+			),
+			leafext_clear_params_true_false( $atts )
+		);
+		if ( ! leafext_check_position_control( $ctl_options['position'] ) ) {
+			$ctl_options['position'] = 'topright';
+		}
 
 		if ( ( $options['values'] === '' || $options['groups'] === '' ) ) {
 			$text = '[' . $shortcode . ' ';
@@ -91,7 +102,7 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 		}
 
 		if ( $options['property'] === '' && $options['option'] === '' ) {
-			$text = "['.$shortcode.' ";
+			$text = '[' . $shortcode . ' ';
 			foreach ( $atts as $key => $item ) {
 				$text .= esc_html( "$key=$item " );
 			}
@@ -106,7 +117,7 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 		}
 
 		if ( substr_count( $options['values'], ',' ) !== substr_count( $options['groups'], ',' ) ) {
-			$text = "['.$shortcode.' ";
+			$text = '[' . $shortcode . ' ';
 			if ( is_array( $atts ) ) {
 				foreach ( $atts as $key => $item ) {
 					$text .= esc_html( "$key=$item " );
@@ -123,10 +134,9 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 		$grouptext = array();
 		$cl_groups = array();
 		foreach ( $groups_array as $group ) {
-			$grouptext[] = esc_html( $group );
+			$grouptext[] = leafext_sanitize_html_for_js( $group );
 			$cl_groups[] = trim( wp_strip_all_tags( $group ) );
 		}
-
 		global $leafext_group_menu;
 		$leafext_group_menu = array_merge( $leafext_group_menu, array_combine( $cl_groups, $grouptext ) );
 
@@ -138,7 +148,7 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 			if ( count( $cl_on ) === 1 ) {
 				$cl_on = array_fill( 0, count( $cl_values ), '0' );
 			} elseif ( count( $cl_values ) !== count( $cl_on ) ) {
-				$text = "['.$shortcode.' ";
+				$text = '[' . $shortcode . ' ';
 				foreach ( $atts as $key => $item ) {
 					$text .= esc_html( "$key=$item " );
 				}
@@ -146,16 +156,6 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 				$text .= ']';
 				return esc_attr( $text );
 			}
-		}
-
-		$control     = array(
-			'position'  => 'topright',
-			'collapsed' => 'false',
-		);
-		$atts1       = leafext_clear_params( $atts );
-		$ctl_options = shortcode_atts( $control, $atts1 );
-		if ( ! leafext_check_position_control( $ctl_options['position'] ) ) {
-			$ctl_options['position'] = 'topright';
 		}
 
 		$options = array(
@@ -167,7 +167,7 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 			'substr'    => (bool) $options['substr'],
 			'visible'   => array_combine( $cl_values, $cl_on ),
 			'position'  => $ctl_options['position'],
-			'collapsed' => $ctl_options['collapsed'],
+			'collapsed' => (bool) $ctl_options['collapsed'],
 		);
 
 		$clusteroptions = leafext_cluster_atts( $atts );

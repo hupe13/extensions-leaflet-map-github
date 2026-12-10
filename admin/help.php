@@ -432,7 +432,7 @@ function leafext_help_table( $leafext_plugin_name = '' ) {
 	if ( ! leafext_plugin_active( 'dsgvo-leaflet-map' ) ) {
 		$header .= '<p>' . wp_sprintf(
 			/* translators: %s is a link. */
-			__( 'You may be interested in %1$sDSGVO snippet for Leaflet Map and its Extensions%2$s.', 'extensions-leaflet-map' ),
+			__( 'You may be interested in %1$sGDPR (DSGVO) snippet for Leaflet Map and WP GPX Maps%2$s.', 'extensions-leaflet-map' ),
 			'<a href="https://wordpress.org/plugins/dsgvo-leaflet-map/">',
 			'</a>'
 		) . '</p>';

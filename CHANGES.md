@@ -1,11 +1,12 @@
 # Differences to the Plugins WordPress version
 
-### 6.3.2
+### 6.3.3
 
-* fixed XSS featured-map
-* fixed XSS overviewmap
-* fixed XSS zoomhomemap
-* new for overviewmap: you can specify latitude and longitude in two custom fields also, see documentation
+* fixed bug leaflet-featuregroup
+* fixed bug markerclustergroup
+* fixed XSS elevation-track
+* fixed bug in leaflet-search
+* listmarker: optimize checking options
 
 Please note the [install instructions](https://leafext.de/en/doku/about/versions/).
 

@@ -1,4 +1,12 @@
-### 6.3.2 / 26120x
+### 6.3.3 / 2612xx
+
+* fixed bug leaflet-featuregroup
+* fixed bug markerclustergroup
+* fixed XSS elevation-track
+* fixed bug in leaflet-search
+* listmarker: optimize checking options
+
+### 6.3.2 / 261207
 
 * fixed XSS featured-map
 * fixed XSS overviewmap

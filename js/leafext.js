@@ -86,3 +86,14 @@ function leafext_map_popups(map) {
 	);
 	return popup;
 }
+
+/**
+ * Sanitize Javascript html output
+ *
+ * @param string html Leaflet map
+ */
+function leafext_sanitize_js_output(html) {
+	const clean = DOMPurify.sanitize( html, { USE_PROFILES: { html: true } } );
+	// console.log(clean);
+	return clean;
+}

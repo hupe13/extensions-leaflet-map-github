@@ -153,7 +153,7 @@ RewriteRule .*\.gpx$ - [L,T=application/gpx+xml]
 <b>Apropos GDPR/DSGVO</b>
 </summary>
 
-* If you need a plugin for this try [DSGVO snippet for Leaflet Map and its Extensions](https://wordpress.org/plugins/dsgvo-leaflet-map/).
+* If you need a plugin for this try [GDPR (DSGVO) snippet for Leaflet Map and WP GPX Maps](https://wordpress.org/plugins/dsgvo-leaflet-map/).
 * If you use [Complianz | GDPR/CCPA Cookie Consent](https://wordpress.org/plugins/complianz-gdpr/) see [here](https://complianz.io/leaflet-maps/).
 </details>
 

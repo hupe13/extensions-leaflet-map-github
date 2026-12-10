@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3-261206
+Stable tag: 6.3-261210
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -42,11 +42,12 @@ Please install [ghu-update-puc](https://github.com/hupe13/ghu-update-puc) to get
 
 == Changelog ==
 
-### 6.3.2
+### 6.3.3
 
-* fixed XSS featured-map
-* fixed XSS overviewmap
-* fixed XSS zoomhomemap
-* new for overviewmap: you can specify latitude and longitude in two custom fields also, see documentation
+* fixed bug leaflet-featuregroup
+* fixed bug markerclustergroup
+* fixed XSS elevation-track
+* fixed bug in leaflet-search
+* listmarker: optimize checking options
 
 [more ...](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)

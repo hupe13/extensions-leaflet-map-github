@@ -150,10 +150,14 @@ function leafext_directory_function( $atts, $content, $shortcode ) {
 					if ( pathinfo( $file, PATHINFO_EXTENSION ) === 'gpx' ) {
 						$gpx       = simplexml_load_file( $file );
 						$trackname = isset( $gpx->trk->name ) ? $gpx->trk->name : basename( $file );
-						$startlat  = isset( $gpx->trk->trkseg->trkpt[0]->attributes()->lat ) ? (float) $gpx->trk->trkseg->trkpt[0]->attributes()->lat : '';
-						$startlon  = isset( $gpx->trk->trkseg->trkpt[0]->attributes()->lon ) ? (float) $gpx->trk->trkseg->trkpt[0]->attributes()->lon : '';
+						$trackname = leafext_sanitize_html_for_js( $trackname );
+						if ( $trackname === '' ) {
+							$trackname = basename( $file );
+						}
+						$startlat = isset( $gpx->trk->trkseg->trkpt[0]->attributes()->lat ) ? (float) $gpx->trk->trkseg->trkpt[0]->attributes()->lat : '';
+						$startlon = isset( $gpx->trk->trkseg->trkpt[0]->attributes()->lon ) ? (float) $gpx->trk->trkseg->trkpt[0]->attributes()->lon : '';
 						if ( $startlat !== '' && $startlon !== '' ) {
-								$shortcode = $shortcode . '[leaflet-marker lat=' . $startlat . ' lng=' . $startlon . ']' . $trackname . '[/leaflet-marker]';
+							$shortcode = $shortcode . '[leaflet-marker lat=' . $startlat . ' lng=' . $startlon . ']' . $trackname . '[/leaflet-marker]';
 						}
 					}
 				}

@@ -334,6 +334,7 @@ function leafext_featuregroup_js(att_property,att_option,groups,grouptext,visibl
 						// geojson asynchron
 						for (group in featGroups[map_id]) {
 							control[map_id].removeLayer( featGroups[map_id][group] );
+							// php/featuregroup.php:136 leafext_sanitize_html_for_js
 							control[map_id].addOverlay( featGroups[map_id][group], leafext_unescapeHTML( grouptext[group] ) );
 						}
 					}
@@ -349,6 +350,7 @@ function leafext_featuregroup_js(att_property,att_option,groups,grouptext,visibl
 	} else {
 		for (group in featGroups[map_id]) {
 			control[map_id].removeLayer( featGroups[map_id][group] );
+			// php/featuregroup.php:136 leafext_sanitize_html_for_js
 			control[map_id].addOverlay( featGroups[map_id][group], leafext_unescapeHTML( grouptext[group] ) );
 		}
 	}
@@ -364,7 +366,9 @@ function leafext_featuregroup_js(att_property,att_option,groups,grouptext,visibl
 }
 
 function leafext_unescapeHTML(string) {
-	var elt       = document.createElement( "span" );
-	elt.innerHTML = string;
-	return elt.innerText;
+	// see php/functions.php:231 function leafext_sanitize_html_for_js
+	text = new DOMParser()
+		.parseFromString( string, 'text/html' )
+		.documentElement.textContent;
+	return text;
 }
