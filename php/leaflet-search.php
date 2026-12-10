@@ -324,6 +324,7 @@ function leafext_leafletsearch_function( $atts, $content, $shortcode ) {
 		$allproperties           = array_map( 'trim', explode( ',', $options['propertyName'] ) );
 		$options['propertyName'] = implode( $allproperties ) . wp_rand( 1, 20 ); // "leafextsearch";
 		leafext_enqueue_leafletsearch();
+		leafext_enqueue_purify();
 		// var_dump( $options );
 		$javascript_params = '';
 		foreach ( $options as $k => $v ) {
