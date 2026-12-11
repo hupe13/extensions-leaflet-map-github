@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3-261210
+Stable tag: 6.3-261211
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -44,8 +44,7 @@ Please install [ghu-update-puc](https://github.com/hupe13/ghu-update-puc) to get
 
 ### 6.3.3
 
-* fixed bug leaflet-featuregroup
-* fixed bug markerclustergroup
+* fixed XSS leaflet-featuregroup, markerclustergroup, geojsonmarker
 * fixed XSS elevation-track
 * fixed bug in leaflet-search
 * listmarker: optimize checking options

@@ -99,7 +99,7 @@ function leafext_geojsonmarker_js(property,iconprops,icondefault,auto,groups,vis
 									if (layer.feature.geometry.type == "Point" ) {
 										if ( layer.feature.properties[property] ) {
 											if ( ! properties.includes( layer.feature.properties[property] ) ) {
-												properties.push( layer.feature.properties[property] );
+												properties.push( leafext_sanitize_js_output( layer.feature.properties[property] ) );
 											}
 										}
 										if (layer.options.radius && layer.options.color) {

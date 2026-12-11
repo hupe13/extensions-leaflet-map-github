@@ -117,6 +117,4 @@ function leafext_clustergroup_function( $atts, $content, $shortcode ) {
 		return leafext_featuregroup_script( $options, $clusteroptions );
 	}
 }
-add_shortcode( 'markerClusterGroup', 'leafext_clustergroup_function' );
-// WP Codex: Shortcode names should be all lowercase
 add_shortcode( 'markerclustergroup', 'leafext_clustergroup_function' );

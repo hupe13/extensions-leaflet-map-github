@@ -151,7 +151,7 @@ function leafext_get_gpx_data( $file ) {
 	$gpxdata = array();
 	$gpx     = simplexml_load_file( $file );
 	if ( isset( $gpx->trk->name ) ) {
-		$gpxdata['trackname'] = $gpx->trk->name;
+		$gpxdata['trackname'] = leafext_sanitize_html_for_js( $gpx->trk->name );
 	} else {
 		$gpxdata['trackname'] = ' ';
 	}
@@ -167,10 +167,10 @@ function leafext_get_gpx_data( $file ) {
 function leafext_get_kml_data( $file ) {
 	$kmldata = array();
 	$kml     = simplexml_load_file( $file, 'SimpleXMLElement', LIBXML_NOCDATA );
-	// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- is gpx
+	// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- is kml
 	if ( isset( $kml->Document->name ) ) {
-		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- is gpx
-		$kmldata['name'] = $kml->Document->name;
+		// phpcs:ignore WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase -- is kml
+		$kmldata['name'] = leafext_sanitize_html_for_js( $kml->Document->name );
 	} else {
 		$kmldata['name'] = ' ';
 	}

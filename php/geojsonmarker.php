@@ -132,6 +132,7 @@ function leafext_geojsonmarker_function( $atts, $content, $shortcode ) {
 		}
 		leafext_enqueue_leafext( 'geojsonmarker', 'leaflet_subgroup' );
 		leafext_enqueue_extramarker();
+		leafext_enqueue_purify();
 		$extramarker        = leafext_case( array_keys( leafext_extramarker_defaults() ), leafext_clear_params( $atts ) );
 		$extramarkeroptions = shortcode_atts( leafext_extramarker_defaults(), $extramarker );
 		$extramarkericon    = leafext_extramarkers_params( $extramarkeroptions ) . 'tooltipAnchor:[12,-24]';

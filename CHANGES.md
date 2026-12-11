@@ -2,8 +2,7 @@
 
 ### 6.3.3
 
-* fixed bug leaflet-featuregroup
-* fixed bug markerclustergroup
+* fixed XSS leaflet-featuregroup, markerclustergroup, geojsonmarker
 * fixed XSS elevation-track
 * fixed bug in leaflet-search
 * listmarker: optimize checking options

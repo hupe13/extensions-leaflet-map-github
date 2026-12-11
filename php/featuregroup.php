@@ -69,6 +69,7 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 		leafext_enqueue_markercluster();
 		leafext_enqueue_clustergroup();
 		leafext_enqueue_purify();
+		leafext_enqueue_js();
 		$options     = shortcode_atts(
 			array(
 				'property' => '',

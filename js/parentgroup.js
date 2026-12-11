@@ -49,7 +49,7 @@ function leafext_parentgroup_js(parent, childs, grouptext,expandall,collapseall,
 		children[map_id][parent].push(
 			{
 				// wp_strip_all_tags grouptext[childs[key]] in php/parentgroup.php:140
-				label: '&nbsp; ' + leafext_unescapeHTML( [grouptext[childs[key]]] ),
+				label: '&nbsp; ' + leafext_sanitize_js_output( leafext_unescapeHTML( [grouptext[childs[key]]] ) ),
 				layer: featGroups[map_id][childs[key]]
 			}
 		);
