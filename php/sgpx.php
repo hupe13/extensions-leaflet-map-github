@@ -125,6 +125,18 @@ function leafext_sgpx_function( $atts, $content, $shortcode ) {
 	if ( $text !== '' ) {
 		return esc_attr( $text );
 	} else {
+		if ( ! isset( $atts['gpx'] ) ||
+		( wp_http_validate_url( $atts['gpx'] ) === false
+		&& wp_http_validate_url( get_site_url() . $atts['gpx'] ) === false )
+		) {
+			$text = '[sgpx ';
+			foreach ( $atts as $key => $item ) {
+				$text .= esc_html( "$key=$item " );
+			}
+			$text .= ']';
+			return esc_attr( $text );
+		}
+
 		$elemap                = array();
 		$elemap['width']       = isset( $atts['width'] ) ? $atts['width'] : '';
 		$elemap['height']      = isset( $atts['mheight'] ) ? $atts['mheight'] : '';

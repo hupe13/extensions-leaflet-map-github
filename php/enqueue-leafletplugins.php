@@ -183,7 +183,7 @@ function leafext_enqueue_clustergroup() {
 			'leaflet-plugins/Leaflet.FeatureGroup.SubGroup-1.0.2/leaflet.featuregroup.subgroup.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map', 'markercluster' ),
+		array( 'wp_leaflet_map', 'markercluster', 'purify-js' ),
 		LEAFEXT_VERSION,
 		true
 	);
@@ -364,7 +364,7 @@ function leafext_enqueue_leafletsearch() {
 			'leaflet-plugins/leaflet-search/dist/leaflet-search.min.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map' ),
+		array( 'wp_leaflet_map', 'purify-js', 'leafext_js' ),
 		LEAFEXT_VERSION,
 		true
 	);
@@ -390,6 +390,7 @@ function leafext_enqueue_leafletsearch() {
 		);
 	}
 	leafext_enqueue_js();
+	leafext_enqueue_purify();
 }
 
 function leafext_enqueue_targetmarker() {
@@ -459,7 +460,7 @@ function leafext_enqueue_controltree() {
 			'leaflet-plugins/Control.Layers.Tree/L.Control.Layers.Tree.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map' ),
+		array( 'wp_leaflet_map', 'purify-js' ),
 		LEAFEXT_VERSION,
 		true
 	);
@@ -628,7 +629,7 @@ function leafext_enqueue_purify() {
 	wp_enqueue_script(
 		'purify-js',
 		plugins_url( 'pkg/purify/purify.min.js', LEAFEXT_PLUGIN_FILE ),
-		array(),
+		array( 'wp_leaflet_map' ),
 		LEAFEXT_VERSION,
 		true
 	);

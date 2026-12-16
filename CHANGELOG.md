@@ -1,4 +1,8 @@
-### 6.3.3 / 26121x
+### 6.3.4 / 26121x
+
+* fixed XSS multielevation control switchtrack
+
+### 6.3.3 / 261211
 
 * fixed XSS leaflet-featuregroup, markerclustergroup, geojsonmarker
 * fixed XSS elevation-track
@@ -410,7 +414,7 @@
 * leaflet-elevation-2.2.8 with own presentation of results.
 * new shortcode: choropleth - https://github.com/timwis/leaflet-choropleth
 * new shortcodes leaflet-optiongroup and leaflet-featuregroup (Leaflet.FeatureGroup.SubGroup)
-* new option in markerClusterGroup: visible
+* new option in markerclustergroup: visible
 * fixed some bugs in zoomhomemap, hover, multielevation
 * compability with themes and (block)editor
 * sgpx (from WP GPX Maps) does not work with some themes (like TT2)
@@ -542,7 +546,7 @@
 * leaflet-elevation V 1.7.0; new parameter waypoints
 * taking care of parameter max_zoom from leaflet-map
 * changing the parameter names for [cluster] to those of the Leaflet.markercluster (old names are still valid)
-* [cluster] parameters are valid for [markerClusterGroup] also
+* [cluster] parameters are valid for [markerclustergroup] also
 * bug in [gestures] fixed
 * bug in [layerswitch] option attribution fixed
 * [zoomhomemap] works for any [leaflet-*] object. [elevation] no longer needs a marker for [zoomhomemap].
@@ -579,12 +583,12 @@
 
 ### 1.4 / 210521
 * zoomhomemap works on multiple maps on a page now.
-* fixing markercluster and markerClusterGroup for this.
+* fixing markercluster and markerclustergroup for this.
 
 ### 1.3 / 210513
 * Shortcodes can be used on more than one map per page, except zoomhomemap.
 * Parameter for GestureHandling
-* fixed markerClusterGroup
+* fixed markerclustergroup
 * prepare for translation
 * documentation
 
@@ -596,7 +600,7 @@
 
 ### 1.1 / 210417
 * New functions:
-* markerClusterGroup
+* markerclustergroup
 * Switching Tile Layers
 
 ### 1.0.1 / 210409

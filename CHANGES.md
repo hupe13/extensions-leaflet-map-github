@@ -1,11 +1,8 @@
 # Differences to the Plugins WordPress version
 
-### 6.3.3
+### 6.3.4
 
-* fixed XSS leaflet-featuregroup, markerclustergroup, geojsonmarker
-* fixed XSS elevation-track
-* fixed bug in leaflet-search
-* listmarker: optimize checking options
+* fixed XSS multielevation control switchtrack
 
 Please note the [install instructions](https://leafext.de/en/doku/about/versions/).
 

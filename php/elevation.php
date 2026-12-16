@@ -1028,7 +1028,7 @@ function leafext_elevation_script( $gpx, $settings ) {
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- destroys javascript
 			echo '
 			controlElevation.on("eledata_loaded", function(e) {
-				switchtrack.addOverlay(e.layer, ' . $switchname . ');
+				switchtrack.addOverlay(e.layer, ' . leafext_sanitize_html_for_js( $switchname ) . ');
 			});
 			';
 			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped -- destroys javascript
