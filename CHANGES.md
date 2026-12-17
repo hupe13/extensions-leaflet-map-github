@@ -2,7 +2,7 @@
 
 ### 6.3.4
 
-* fixed XSS multielevation control switchtrack
+* fixed XSS elevation control switchtrack
 
 Please note the [install instructions](https://leafext.de/en/doku/about/versions/).
 

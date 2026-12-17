@@ -44,6 +44,6 @@ Please install [ghu-update-puc](https://github.com/hupe13/ghu-update-puc) to get
 
 ### 6.3.4
 
-* fixed XSS multielevation control switchtrack
+* fixed XSS elevation control switchtrack
 
 [more ...](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)

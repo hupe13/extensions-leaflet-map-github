@@ -1,6 +1,6 @@
 ### 6.3.4 / 26121x
 
-* fixed XSS multielevation control switchtrack
+* fixed XSS elevation control switchtrack
 
 ### 6.3.3 / 261211
 
