@@ -1023,12 +1023,13 @@ function leafext_elevation_script( $gpx, $settings ) {
 				$path_parts = pathinfo( $gpx );
 				$switchname = wp_json_encode( $path_parts['filename'] );
 			} else {
-				$switchname = 'e.name';
+				$switchname = 'DOMPurify.sanitize( e.name, { USE_PROFILES: { html: true } } )';
 			}
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- destroys javascript
+			// $switchname is checked above.
 			echo '
 			controlElevation.on("eledata_loaded", function(e) {
-				switchtrack.addOverlay(e.layer, ' . leafext_sanitize_html_for_js( $switchname ) . ');
+				switchtrack.addOverlay(e.layer, ' . $switchname . ');
 			});
 			';
 			// phpcs:enable WordPress.Security.EscapeOutput.OutputNotEscaped -- destroys javascript
