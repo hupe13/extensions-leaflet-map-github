@@ -1023,7 +1023,7 @@ function leafext_elevation_script( $gpx, $settings ) {
 				$path_parts = pathinfo( $gpx );
 				$switchname = wp_json_encode( $path_parts['filename'] );
 			} else {
-				$switchname = 'DOMPurify.sanitize( e.name, { USE_PROFILES: { html: true } } )';
+				$switchname = 'leafext_sanitize_js_output( e.name )';
 			}
 			// phpcs:disable WordPress.Security.EscapeOutput.OutputNotEscaped -- destroys javascript
 			// $switchname is checked above.

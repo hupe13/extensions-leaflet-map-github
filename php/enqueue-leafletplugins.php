@@ -26,7 +26,7 @@ function leafext_enqueue_elevation() {
 			'leaflet-plugins/leaflet-elevation-' . LEAFEXT_ELEVATION_VERSION . '/dist/leaflet-elevation.min.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map' ),
+		array( 'wp_leaflet_map', 'purify-js', 'leafext_js' ),
 		LEAFEXT_ELEVATION_VERSION,
 		true
 	);
@@ -425,7 +425,7 @@ function leafext_enqueue_listmarker() {
 			'leaflet-plugins/leaflet-list-markers/leaflet-list-markers' . LEAFEXT_MINI . '.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map' ),
+		array( 'wp_leaflet_map', 'leafext_js' ),
 		LEAFEXT_VERSION,
 		true
 	);
