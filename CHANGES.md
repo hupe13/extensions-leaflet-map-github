@@ -1,8 +1,8 @@
 # Differences to the Plugins WordPress version
 
-### 6.3.4
+### 6.3.5
 
-* fixed XSS elevation control switchtrack
+* fixed XSS cluster geojson marker
 
 Please note the [install instructions](https://leafext.de/en/doku/about/versions/).
 

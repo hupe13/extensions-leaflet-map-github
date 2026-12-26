@@ -53,7 +53,7 @@ function leafext_markercluster_js(clmarkers) {
 								if (layer.feature.geometry.type == "Point" ) {
 									// console.log(layer);
 									// console.log(layer.feature.properties.name);
-									var content = layer.feature.properties.name;
+									var content = leafext_sanitize_js_output( layer.feature.properties.name );
 									// console.log(layer.getPopup());
 									if ( layer.getPopup() ) {
 									} else if (typeof content != "undefined") {

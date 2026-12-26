@@ -157,10 +157,12 @@ function leafext_enqueue_markercluster() {
 			'leaflet-plugins/leaflet.markercluster-1.5.3/js/leaflet.markercluster.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map' ),
+		array( 'wp_leaflet_map', 'purify-js', 'leafext_js' ),
 		LEAFEXT_VERSION,
 		true
 	);
+	leafext_enqueue_purify();
+	leafext_enqueue_js();
 }
 
 function leafext_enqueue_placementstrategies() {

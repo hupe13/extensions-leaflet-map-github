@@ -158,9 +158,11 @@ add_filter(
 	function ( $block_content, $block ) {
 		if ( $block['blockName'] === 'core/shortcode' ) {
 			$shortcodes = array( 'leaflet-map', 'elevation' );
-			$match      = ( str_replace( $shortcodes, '', $block['innerHTML'] ) !== $block['innerHTML'] );
-			if ( $match ) {
-				return preg_replace( '/\](\r|\n)*\[/', '][', $block['innerHTML'] );
+			if ( leafext_plugin_active( 'leaflet-map' ) || leafext_plugin_active( 'extensions-leaflet-map' ) ) {
+				$match = ( str_replace( $shortcodes, '', $block['innerHTML'] ) !== $block['innerHTML'] );
+				if ( $match ) {
+					return preg_replace( '/\](\r|\n)*\[/', '][', $block['innerHTML'] );
+				}
 			}
 		}
 		return $block_content;

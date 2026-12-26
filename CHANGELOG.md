@@ -1,4 +1,8 @@
-### 6.3.4 / 26121x
+### 6.3.5 / 26122x
+
+* fixed XSS cluster geojson marker
+
+### 6.3.4 / 261218
 
 * fixed XSS elevation control switchtrack
 

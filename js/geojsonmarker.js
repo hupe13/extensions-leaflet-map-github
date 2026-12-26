@@ -293,8 +293,8 @@ function leafext_geojsonmarker_js(property,iconprops,icondefault,auto,groups,vis
 									// console.log(layer.getPopup());
 									if ( layer.getPopup() ) {
 									} else if (typeof content != "undefined") {
-										layer.bindTooltip( content );
-										layer.bindPopup( content );
+										layer.bindTooltip( leafext_sanitize_js_output( content ) );
+										layer.bindPopup( leafext_sanitize_js_output( content ) );
 									} else {
 										layer.bindTooltip( "Point" );
 										layer.bindPopup( "Point" );
