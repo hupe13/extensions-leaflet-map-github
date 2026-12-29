@@ -1,6 +1,9 @@
-### 6.3.5 / 26122x
+### 6.3.5 / 26123x
 
 * fixed XSS cluster geojson marker
+* fixed XSS hover geojsontooltip
+* fixed bugs hoverlap
+* improved script queuing
 
 ### 6.3.4 / 261218
 

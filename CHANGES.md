@@ -3,6 +3,9 @@
 ### 6.3.5
 
 * fixed XSS cluster geojson marker
+* fixed XSS hover geojsontooltip
+* fixed bugs hoverlap
+* improved script queuing
 
 Please note the [install instructions](https://leafext.de/en/doku/about/versions/).
 

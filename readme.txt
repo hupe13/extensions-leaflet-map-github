@@ -3,7 +3,7 @@
 Contributors: hupe13
 Tags: leaflet, gpx, geojson, hover, marker
 Tested up to: 7.2
-Stable tag: 6.3-261226
+Stable tag: 6.3-261229
 Requires at least: 6.8
 Requires PHP: 8.2
 License: GPLv2 or later
@@ -45,5 +45,8 @@ Please install [ghu-update-puc](https://github.com/hupe13/ghu-update-puc) to get
 ### 6.3.5
 
 * fixed XSS cluster geojson marker
+* fixed XSS hover geojsontooltip
+* fixed bugs hoverlap
+* improved script queuing
 
 [more ...](https://github.com/hupe13/extensions-leaflet-map-github/blob/main/CHANGELOG.md)

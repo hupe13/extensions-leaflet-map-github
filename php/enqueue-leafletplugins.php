@@ -185,7 +185,7 @@ function leafext_enqueue_clustergroup() {
 			'leaflet-plugins/Leaflet.FeatureGroup.SubGroup-1.0.2/leaflet.featuregroup.subgroup.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map', 'markercluster', 'purify-js' ),
+		array( 'wp_leaflet_map', 'markercluster', 'purify-js', 'leafext_js' ),
 		LEAFEXT_VERSION,
 		true
 	);
@@ -577,12 +577,7 @@ function leafext_enqueue_js() {
 		);
 }
 
-function leafext_enqueue_leafext( $file, $dep = '' ) {
-	if ( $dep === '' ) {
-		$deps = array( 'wp_leaflet_map' );
-	} else {
-		$deps = array( 'wp_leaflet_map', $dep );
-	}
+function leafext_enqueue_leafext( $file, $deps = array( 'wp_leaflet_map' ) ) {
 	wp_enqueue_script(
 		'leafext_' . $file,
 		plugins_url(
@@ -635,4 +630,28 @@ function leafext_enqueue_purify() {
 		LEAFEXT_VERSION,
 		true
 	);
+}
+
+function leafext_enqueue_featuregroup() {
+	leafext_enqueue_leafext( 'featuregroup', array( 'markercluster', 'leaflet_subgroup', 'purify-js', 'leafext_js' ) );
+	leafext_enqueue_markercluster();
+	leafext_enqueue_clustergroup();
+	leafext_enqueue_purify();
+	leafext_enqueue_js();
+}
+
+function leafext_enqueue_hoverlap() {
+	leafext_enqueue_leafext( 'hoverlap', array( 'Leaflet_GeometryUtil', 'leafextturf', 'leafext_js', 'purify-js' ) );
+	leafext_enqueue_js();
+	leafext_enqueue_purify();
+	leafext_enqueue_geometry();
+	leafext_enqueue_turf();
+}
+
+function leafext_enqueue_hover() {
+	leafext_enqueue_leafext( 'hover', array( 'Leaflet_GeometryUtil', 'leafext_js', 'purify-js' ) );
+	leafext_enqueue_geometry();
+	leafext_enqueue_js();
+	leafext_enqueue_purify();
+	leafext_enqueue_leafext( 'hover-opacity', array( 'leafext_hover' ) );
 }

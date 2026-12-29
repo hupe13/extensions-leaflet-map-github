@@ -157,7 +157,12 @@ function leafext_marker_click(e,map,map_id,layer,all_options) {
 					leafext_make_overstyle( layer );
 				}
 				if ( layer.getPopup().getContent() ) {
-					mouselayers.push( layer.getPopup().getContent() );
+					if (typeof layer.getPopup().getContent() == 'object' ) {
+						mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent().outerText ) );
+					} else {
+						mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent() ) );
+					}
+
 				}
 			}
 		}
@@ -166,7 +171,7 @@ function leafext_marker_click(e,map,map_id,layer,all_options) {
 	// console.log(layer.getPopup().getContent());
 	// console.log(layer.options.popupContent);
 	if ( layer.options.popupContent ) {
-		mouselayers.push( layer.options.popupContent );
+		mouselayers.push( leafext_sanitize_js_output( layer.options.popupContent ) );
 	}
 	// console.log(mouselayers.join(', '));
 	leafext_close_tooltips( map );
@@ -219,7 +224,7 @@ function leafext_hoverlap_js(all_options) {
 		{
 			if ( markergroups[key]._map !== null ) {
 				if (map_id == markergroups[key]._map._leaflet_id) {
-					// console.log("markergroups loop");
+					// console.log( "markergroups loop" );
 					markergroups[key].eachLayer(
 						function (layer) {
 							if ( layer.getPopup() ) {
@@ -282,8 +287,12 @@ function leafext_hoverlap_js(all_options) {
 											function (currentFeature, featureIndex, multiFeatureIndex) {
 												// console.log(currentFeature.geometry.type);
 												if ( layer.getPopup() ) {
-													// console.log(layer.getPopup().getContent());
-													layer.options.popupContent = layer.getPopup().getContent();
+													// console.log( layer.getPopup().getContent() );
+													if (typeof layer.getPopup().getContent() == 'object' ) {
+														layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
+													} else {
+														layer.options.popupContent = layer.getPopup().getContent();
+													}
 												}
 												if ( currentFeature.geometry.type == 'Point' || currentFeature.geometry.type == 'MultiPoint') {
 													// overlaplayers[map_id].addLayer(layer);
@@ -307,9 +316,14 @@ function leafext_hoverlap_js(all_options) {
 													// It is a CircleMarker
 													// console.log("is a CircleMarker");
 													// console.log(geometry);
-													if (layer.options.popupContent) {
+													if ( layer.options.popupContent ) {
+														if (typeof layer.options.popupContent == 'object' ) {
+															geometry.options.popupContent = leafext_sanitize_js_output( layer.options.popupContent.outerText );
+														} else {
+															geometry.options.popupContent = layer.options.popupContent;
+														}
 														geometry.bindPopup( layer.options.popupContent );
-														geometry.options.popupContent = layer.options.popupContent;
+														// console.log( layer.options.popupContent );
 														overlaplayers[map_id].addLayer( geometry );
 													}
 													geometry.off( 'click' );
@@ -336,7 +350,11 @@ function leafext_hoverlap_js(all_options) {
 									// console.log("Point");
 									if (layer instanceof L.Marker) {
 										if ( layer.getPopup() ) {
-											layer.options.popupContent = layer.getPopup().getContent();
+											if (typeof layer.getPopup().getContent() == 'object' ) {
+												layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
+											} else {
+												layer.options.popupContent = layer.getPopup().getContent();
+											}
 											layer.on(
 												"mouseover click",
 												function (e) {
@@ -345,6 +363,11 @@ function leafext_hoverlap_js(all_options) {
 											);
 										}
 									} else {
+										if (typeof layer.getPopup().getContent() == 'object' ) {
+											layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
+										} else {
+											layer.options.popupContent = layer.getPopup().getContent();
+										}
 										overlaplayers[map_id].addLayer( layer );
 										layer.off( 'click' );
 									}
@@ -360,8 +383,13 @@ function leafext_hoverlap_js(all_options) {
 												if ( layer.getPopup() ) {
 													// point.unbindTooltip();
 													// point.bindTooltip(layer.getPopup().getContent());
-													point.bindPopup( layer.getPopup().getContent() );
-													point.options.popupContent = layer.getPopup().getContent();
+													if (typeof layer.getPopup().getContent() == 'object' ) {
+														point.bindPopup( leafext_sanitize_js_output( layer.getPopup().getContent().outerText ) );
+														point.options.popupContent = layer.getPopup().getContent().outerText;
+													} else {
+														point.bindPopup( layer.getPopup().getContent() );
+																					point.options.popupContent = layer.getPopup().getContent();
+													}
 													point.off( 'click' );
 													point.on(
 														"mouseover click",
@@ -382,7 +410,11 @@ function leafext_hoverlap_js(all_options) {
 									);
 								} else {
 									if ( layer.getPopup() ) {
-										layer.options.popupContent = layer.getPopup().getContent();
+										if (typeof layer.getPopup().getContent() == 'object' ) {
+											layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
+										} else {
+											layer.options.popupContent = layer.getPopup().getContent();
+										}
 										layer.off( 'click' );
 										overlaplayers[map_id].addLayer( layer );
 									}
@@ -473,7 +505,11 @@ function leafext_hoverlap_js(all_options) {
 								function (currentFeature, featureIndex, multiFeatureIndex) {
 									if (leafext_is_point_in_layer( map,latlng,currentFeature.geometry )) {
 										if ( layer.getPopup().getContent() ) {
-											mouselayers.push( layer.getPopup().getContent() );
+											if (typeof layer.getPopup().getContent() == 'object' ) {
+												mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent().outerText ) );
+											} else {
+												mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent() ) );
+											}
 										}
 									}
 								}
@@ -481,14 +517,22 @@ function leafext_hoverlap_js(all_options) {
 						} else {
 							if (leafext_is_point_in_layer( map,latlng,layer )) {
 								if ( layer.getPopup().getContent() ) {
-									mouselayers.push( layer.getPopup().getContent() );
+									if (typeof layer.getPopup().getContent() == 'object' ) {
+										mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent().outerText ) );
+									} else {
+										mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent() ) );
+									}
 								}
 							}
 						}
 					} else {
 						if (leafext_is_point_in_layer( map,latlng,layer )) {
 							if ( layer.getPopup().getContent() ) {
-								mouselayers.push( layer.getPopup().getContent() );
+								if (typeof layer.getPopup().getContent() == 'object' ) {
+									mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent().outerText ) );
+								} else {
+									mouselayers.push( leafext_sanitize_js_output( layer.getPopup().getContent() ) );
+								}
 							}
 						}
 					}

@@ -235,10 +235,7 @@ function leafext_hover_function( $atts, $content, $shortcode ) {
 	if ( $text !== '' ) {
 		return $text;
 	} else {
-		leafext_enqueue_geometry();
-		leafext_enqueue_js();
-		leafext_enqueue_leafext( 'hover' );
-		leafext_enqueue_leafext( 'hover-opacity' );
+		leafext_enqueue_hover();
 		$defaults = array();
 		$params   = leafext_hover_params();
 		foreach ( $params as $param ) {

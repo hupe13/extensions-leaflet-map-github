@@ -41,7 +41,7 @@ function leafext_get_tooltip(layer, tooltip) {
 	} else {
 		content = layer.getPopup().getContent();
 	}
-	return content;
+	return leafext_sanitize_js_output( content );
 }
 
 function leafext_hover_geojsonstyle_js(all_options) {

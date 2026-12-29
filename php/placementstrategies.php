@@ -124,7 +124,7 @@ function leafext_placementstrategies_function( $atts, $content, $shortcode ) {
 	} else {
 		leafext_enqueue_markercluster();
 		leafext_enqueue_placementstrategies();
-		leafext_enqueue_leafext( 'placementstrategies' );
+		leafext_enqueue_leafext( 'placementstrategies', array( 'markercluster', 'placementstrategies' ) );
 		$atts1   = leafext_case( array_keys( leafext_placementstrategies_settings() ), leafext_clear_params( $atts ) );
 		$options = shortcode_atts( leafext_placementstrategies_settings(), $atts1 );
 		// var_dump($options);wp_die();

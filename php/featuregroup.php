@@ -65,11 +65,7 @@ function leafext_featuregroup_function( $atts, $content, $shortcode ) {
 		return $text;
 	} else {
 		// var_dump($atts); wp_die();
-		leafext_enqueue_leafext( 'featuregroup', 'purify-js' );
-		leafext_enqueue_markercluster();
-		leafext_enqueue_clustergroup();
-		leafext_enqueue_purify();
-		leafext_enqueue_js();
+		leafext_enqueue_featuregroup();
 		$options     = shortcode_atts(
 			array(
 				'property' => '',
