@@ -11,7 +11,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06 19:14+0000\n"
+"POT-Creation-Date: 2026-12-30 14:09+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: Loco https://localise.biz/\n"
 "X-Domain: extensions-leaflet-map\n"
@@ -424,7 +424,7 @@ msgstr ""
 msgid "Axis display"
 msgstr ""
 
-#: php/listmarker.php:54
+#: php/listmarker.php:59
 msgid "background color for the list"
 msgstr ""
 
@@ -544,7 +544,7 @@ msgid ""
 "true"
 msgstr ""
 
-#: php/listmarker.php:59
+#: php/listmarker.php:65
 msgid "color to highlight the list entry"
 msgstr ""
 
@@ -2197,11 +2197,11 @@ msgstr ""
 msgid "Markers can be %1$s and %2$s or marker %3$s in geojson files."
 msgstr ""
 
-#: php/listmarker.php:64
+#: php/listmarker.php:71
 msgid "maximum height of list in relation to the height of the map"
 msgstr ""
 
-#: php/listmarker.php:69
+#: php/listmarker.php:77
 msgid "maximum width of list in relation to the width of the map"
 msgstr ""
 
@@ -3610,17 +3610,17 @@ msgstr ""
 msgid "Translation"
 msgstr ""
 
-#: php/listmarker.php:49
+#: php/listmarker.php:53
 msgid "true or false - show marker in list when hover"
 msgstr ""
 
-#: php/listmarker.php:44
+#: php/listmarker.php:47
 msgid ""
 "true or false - show only visible marker in list (default) / show all marker "
 "in list"
 msgstr ""
 
-#: php/listmarker.php:39
+#: php/listmarker.php:41
 msgid "true or false - the list is collapsed or not (default)"
 msgstr ""
 
@@ -3649,7 +3649,7 @@ msgid "url to directory, default: URL from upload directory."
 msgstr ""
 
 #. %s is iconurl
-#: php/listmarker.php:32
+#: php/listmarker.php:33
 #, php-format
 msgid ""
 "URL to the icon when it hover or clicked. If it is an empty string or the "
@@ -4014,8 +4014,8 @@ msgstr ""
 #: admin/help.php:435
 #, php-format
 msgid ""
-"You may be interested in %1$sDSGVO snippet for Leaflet Map and its "
-"Extensions%2$s."
+"You may be interested in %1$sGDPR (DSGVO) snippet for Leaflet Map and WP GPX "
+"Maps%2$s."
 msgstr ""
 
 #. %s is the link to Leaflet Map setting.
