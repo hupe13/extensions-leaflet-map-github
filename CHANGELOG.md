@@ -1,4 +1,4 @@
-### 6.3.5 / 26123x
+### 6.3.5 / 261230
 
 * fixed XSS cluster geojson marker
 * fixed XSS hover geojsontooltip

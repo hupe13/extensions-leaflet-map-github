@@ -229,7 +229,7 @@ function leafext_hoverlap_js(all_options) {
 						function (layer) {
 							if ( layer.getPopup() ) {
 								if (layer.getPopup().getContent()) {
-									layer.options.popupContent = layer.getPopup().getContent();
+									layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent() );
 								}
 							}
 							if (layer instanceof L.Marker) {
@@ -291,7 +291,7 @@ function leafext_hoverlap_js(all_options) {
 													if (typeof layer.getPopup().getContent() == 'object' ) {
 														layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
 													} else {
-														layer.options.popupContent = layer.getPopup().getContent();
+														layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent() );
 													}
 												}
 												if ( currentFeature.geometry.type == 'Point' || currentFeature.geometry.type == 'MultiPoint') {
@@ -353,7 +353,7 @@ function leafext_hoverlap_js(all_options) {
 											if (typeof layer.getPopup().getContent() == 'object' ) {
 												layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
 											} else {
-												layer.options.popupContent = layer.getPopup().getContent();
+												layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent() );
 											}
 											layer.on(
 												"mouseover click",
@@ -366,7 +366,7 @@ function leafext_hoverlap_js(all_options) {
 										if (typeof layer.getPopup().getContent() == 'object' ) {
 											layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
 										} else {
-											layer.options.popupContent = layer.getPopup().getContent();
+											layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent() );
 										}
 										overlaplayers[map_id].addLayer( layer );
 										layer.off( 'click' );
@@ -413,7 +413,7 @@ function leafext_hoverlap_js(all_options) {
 										if (typeof layer.getPopup().getContent() == 'object' ) {
 											layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent().outerText );
 										} else {
-											layer.options.popupContent = layer.getPopup().getContent();
+											layer.options.popupContent = leafext_sanitize_js_output( layer.getPopup().getContent() );
 										}
 										layer.off( 'click' );
 										overlaplayers[map_id].addLayer( layer );

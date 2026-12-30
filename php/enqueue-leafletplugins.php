@@ -427,7 +427,7 @@ function leafext_enqueue_listmarker() {
 			'leaflet-plugins/leaflet-list-markers/leaflet-list-markers' . LEAFEXT_MINI . '.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map', 'leafext_js' ),
+		array( 'wp_leaflet_map' ),
 		LEAFEXT_VERSION,
 		true
 	);
@@ -437,11 +437,12 @@ function leafext_enqueue_listmarker() {
 			'js/listmarker' . LEAFEXT_MINI . '.js',
 			LEAFEXT_PLUGIN_FILE
 		),
-		array( 'wp_leaflet_map', 'listmarker_js' ),
+		array( 'listmarker_js', 'targetmarker-fkt', 'purify-js', 'leafext_js' ),
 		LEAFEXT_VERSION,
 		true
 	);
 	leafext_enqueue_targetmarker();
+	leafext_enqueue_purify();
 	leafext_enqueue_js();
 
 	wp_enqueue_style(
